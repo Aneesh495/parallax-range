@@ -1,0 +1,39 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/pr-math",
+    "crates/pr-world",
+    "crates/pr-pulse",
+    "crates/pr-campaign",
+    "crates/pr-replay",
+    "crates/pr-editor",
+    "crates/pr-gltf",
+    "crates/pr-render",
+    "crates/pr-blindplay",
+    "crates/pr-verify",
+    "crates/pr-server",
+    "crates/pr-cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+authors = ["Aneesh <aneeshkrishnaparthasarathy@gmail.com>"]
+repository = "https://github.com/Aneesh495/parallax-range"
+
+[workspace.dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+clap = { version = "4.5", features = ["derive"] }
+tokio = { version = "1.44", features = ["full"] }
+axum = { version = "0.8", features = ["ws"] }
+thiserror = "2.0"
+anyhow = "1.0"
+png = "0.17"
+chrono = { version = "0.4", features = ["serde"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"

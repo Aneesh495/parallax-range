@@ -1,0 +1,17 @@
+digraph ParallaxRangeArchitecture {
+  rankdir=LR;
+  node [shape=box, style="rounded,filled", fillcolor="#f4f7fb", color="#2c4a70", fontname="Helvetica"];
+  edge [color="#3b5978", fontname="Helvetica"];
+
+  n0 [label="Authored rooftop trials\n(pr-world, pr-campaign)"];
+  n1 [label="Fictional pulse and optics engine\n(pr-math, pr-pulse, pr-gltf)"];
+  n2 [label="Difficulty and accessibility tools\n(pr-editor, pr-blindplay)"];
+  n3 [label="Replay and campaign viewer\n(pr-replay, pr-render, pr-server, web/)"];
+  V  [label="Independent evidence check\n(pr-verify, pr-cli)", fillcolor="#eef6ee", color="#2d6a4f"];
+
+  n0 -> n1 [label="level state + DAG"];
+  n1 -> n2 [label="pulse arcs + telemetry"];
+  n2 -> n3 [label="witnesses + captures"];
+  n0 -> V [style=dashed, label="authored hashes"];
+  n3 -> V [style=dashed, label="replays + bundles"];
+}
