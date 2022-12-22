@@ -1,0 +1,41 @@
+//! Deterministic 3D math, continuous collision sweeps, camera timelines, and canonical hashing
+//! for the Parallax Range fictional physics and optics system.
+
+pub mod geom;
+pub mod hash;
+pub mod mat;
+pub mod rng;
+pub mod spline;
+pub mod vec;
+
+pub use geom::{
+    Aabb, Capsule, Obb, Plane, Ray, Segment, Sphere, SweepHit, swept_sphere_aabb,
+    swept_sphere_obb, swept_sphere_sphere,
+};
+pub use hash::{CanonicalHasher, ScoreTieKey, TieBreakDecision, compare_score_tie_keys};
+pub use mat::{Mat3, Mat4, Quat};
+pub use rng::{SplitMix64, Xorshift64, value_noise_2d, value_noise_3d};
+pub use spline::{CameraKeyframe, CameraSample, CameraTimeline, EasingCurve};
+pub use vec::{Vec2, Vec3, Vec4};
+
+/// Fixed simulation tick rate in fictional ticks per nominal second.
+pub const TICK_HZ: u32 = 60;
+
+/// Fixed timestep duration in arbitrary time units `T`.
+pub const DT_T: f64 = 1.0 / 60.0;
+
+/// Numerical tolerance for swept collision and plane checks.
+pub const EPS: f64 = 1e-7;
+
+/// Arbitrary physics unit identifiers documented across HUD and telemetry.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+pub enum UnitKind {
+    /// Spatial elevation and range unit `U`.
+    RangeU,
+    /// Discrete simulation tick unit `T`.
+    TickT,
+    /// Pulse capacitor energy unit `K`.
+    ChargeK,
+    /// Dimensionless refractive index `I`.
+    IndexI,
+}

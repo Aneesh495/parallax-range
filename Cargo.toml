@@ -2,17 +2,6 @@
 resolver = "2"
 members = [
     "crates/pr-math",
-    "crates/pr-world",
-    "crates/pr-pulse",
-    "crates/pr-campaign",
-    "crates/pr-replay",
-    "crates/pr-editor",
-    "crates/pr-gltf",
-    "crates/pr-render",
-    "crates/pr-blindplay",
-    "crates/pr-verify",
-    "crates/pr-server",
-    "crates/pr-cli",
 ]
 
 [workspace.package]
