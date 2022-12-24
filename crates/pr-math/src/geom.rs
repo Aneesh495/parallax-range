@@ -388,15 +388,13 @@ pub fn swept_sphere_aabb(seg: Segment, radius: f64, aabb: Aabb) -> Option<SweepH
         });
     }
     // Check edge/corner rounded zone along remaining segment via golden-section / binary distance search.
-    let mut lo = coarse.t;
-    let mut hi = 1.0_f64;
+    let lo = coarse.t;
     let mut best_t = None;
     for step in 0..=16 {
-        let probe = lo + (hi - lo) * (step as f64 / 16.0);
+        let probe = lo + (1.0 - lo) * (step as f64 / 16.0);
         let p = seg.at(probe);
         let q = aabb.closest_point(p);
         if (p - q).length_sq() <= radius * radius + EPS {
-            hi = probe;
             best_t = Some(probe);
             break;
         }
