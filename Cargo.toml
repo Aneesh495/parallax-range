@@ -4,6 +4,7 @@ members = [
     "crates/pr-math",
     "crates/pr-world",
     "crates/pr-pulse",
+    "crates/pr-gltf",
 ]
 
 [workspace.package]
