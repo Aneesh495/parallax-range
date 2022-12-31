@@ -3,6 +3,7 @@ resolver = "2"
 members = [
     "crates/pr-math",
     "crates/pr-world",
+    "crates/pr-pulse",
 ]
 
 [workspace.package]

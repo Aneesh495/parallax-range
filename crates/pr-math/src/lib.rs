@@ -10,10 +10,10 @@ pub mod vec;
 
 pub use geom::{
     Aabb, Capsule, Obb, Plane, Ray, Segment, Sphere, SweepHit, swept_sphere_aabb,
-    swept_sphere_obb, swept_sphere_sphere,
+    swept_sphere_moving_sphere, swept_sphere_obb, swept_sphere_sphere,
 };
 pub use hash::{CanonicalHasher, ScoreTieKey, TieBreakDecision, compare_score_tie_keys};
-pub use mat::{Mat3, Mat4, Quat};
+pub use mat::{Mat3, Mat4, Quat, direction_from_yaw_pitch, yaw_pitch_from_direction};
 pub use rng::{SplitMix64, Xorshift64, value_noise_2d, value_noise_3d};
 pub use spline::{CameraKeyframe, CameraSample, CameraTimeline, EasingCurve};
 pub use vec::{Vec2, Vec3, Vec4};
