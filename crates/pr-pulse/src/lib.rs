@@ -10,7 +10,8 @@ pub use config::{
     CONFIG_VERSION, PlayerInputFrame, PulsePhysicsConfig, ScopeSettings, ZoomStep,
 };
 pub use optics::{
-    ActivePulse, OcclusionEvent, PulseBounceEvent, PulseStopReason, PulseTrace, PulseTrajectoryPoint,
+    ActivePulse, OcclusionEvent, PulseBounceEvent, PulseStopReason, PulseTrace,
+    PulseTrajectoryPoint, target_scripted_pose,
 };
 pub use sim::{
     PendingDelayedEmission, PlayerState, SimEvent, SimulationError, SimulationWorld,

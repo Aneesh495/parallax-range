@@ -1,0 +1,15 @@
+[package]
+name = "pr-campaign"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+pr-math = { path = "../pr-math" }
+pr-world = { path = "../pr-world" }
+pr-pulse = { path = "../pr-pulse" }
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+chrono.workspace = true
