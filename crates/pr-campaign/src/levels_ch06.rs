@@ -984,7 +984,7 @@ fn stage_06_06() -> AuthoredStage {
                     lead_ticks: 0,
                     hold_breath: true,
                 },
-                ReferenceAction::WaitTicks(29),
+                ReferenceAction::WaitTicks(33),
                 ReferenceAction::AimAndFireTarget {
                     target_id: "ch06_06_gate".into(),
                     lead_ticks: 0,
