@@ -8,6 +8,7 @@ members = [
     "crates/pr-campaign",
     "crates/pr-replay",
     "crates/pr-render",
+    "crates/pr-editor",
 ]
 
 [workspace.package]
