@@ -9,6 +9,7 @@ members = [
     "crates/pr-replay",
     "crates/pr-render",
     "crates/pr-editor",
+    "crates/pr-blindplay",
 ]
 
 [workspace.package]
