@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Parallax Range | Elevated City Precision Optics</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="dot"></span>
+        <strong>PARALLAX RANGE</strong>
+        <span class="muted">Elevated City Precision Pulse Campaign</span>
+      </div>
+      <div class="controls-bar">
+        <button id="btn-fire" class="btn primary">Fire Pulse (Click/F)</button>
+        <button id="btn-practice-wind" class="btn">Wind Practice</button>
+        <button id="btn-practice-refl" class="btn">Reflector Practice</button>
+        <button id="btn-mute" class="btn">Mute Audio</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section id="viewport-wrap" class="viewport-wrap" title="Click viewport to capture mouse look; WASD move, Space jump, Q zoom, E/Shift hold breath, [ ] zeroing, - = DOF focus">
+        <canvas id="viewport-gl"></canvas>
+        <canvas id="viewport-hud"></canvas>
+        <div class="hint-pill">Click 3D view for Mouse Look | WASD Move | Space Jump | Q Zoom | E Hold Breath | [ ] Zero | - = Focus | Gamepad supported</div>
+      </section>
+
+      <aside class="sidebar">
+        <nav class="tabs">
+          <button class="tab-btn active" data-tab="tab-campaign">Campaign (36)</button>
+          <button class="tab-btn" data-tab="tab-replay">Replay & Finale</button>
+          <button class="tab-btn" data-tab="tab-settings">Optics & Assists</button>
+          <button class="tab-btn" data-tab="tab-editor">Editor & glTF</button>
+          <button class="tab-btn" data-tab="tab-journal">Play Journal</button>
+        </nav>
+
+        <div id="tab-campaign" class="tab-panel active">
+          <h3>Objective DAG</h3>
+          <div id="dag-list" class="dag-list"></div>
+          <h3>Chapter Select</h3>
+          <div id="campaign-list" class="campaign-list"></div>
+        </div>
+
+        <div id="tab-replay" class="tab-panel">
+          <h3>Per-Pulse Replay & Finale Witness</h3>
+          <button id="btn-load-finale-replay" class="btn primary full">Load Finale ch06_06 Exact + 1-Tick Variant</button>
+          <button id="btn-toggle-mistimed" class="btn full">Toggle Exact vs +1 Tick Mistimed</button>
+          <label>Scrub Tick: <input id="replay-scrubber" type="range" min="0" max="300" value="0" /></label>
+          <pre id="replay-info" class="code-box">Load a replay to inspect per-pulse trajectories and tick boundaries.</pre>
+        </div>
+
+        <div id="tab-settings" class="tab-panel">
+          <h3>Scope Optics, Input & Accessibility</h3>
+          <label>Aim Sensitivity <input id="set-aim-sens" type="range" min="0.2" max="3.0" step="0.1" value="1.0" /></label>
+          <label>Controller Sensitivity <input id="set-pad-sens" type="range" min="0.2" max="3.0" step="0.1" value="1.0" /></label>
+          <label>DOF Focal Distance (U) <input id="set-dof-focal" type="range" min="6" max="120" step="2" value="32" /></label>
+          <label>DOF Aperture <input id="set-dof-ap" type="range" min="0" max="1.0" step="0.05" value="0.25" /></label>
+          <label class="chk"><input id="set-reduced-shake" type="checkbox" /> Reduced Shake (Accessibility)</label>
+          <label class="chk"><input id="set-spectacle" type="checkbox" checked /> Spectacle Effects & Trails</label>
+          <label class="chk"><input id="set-hc-reticle" type="checkbox" /> High-Contrast Scope Reticle</label>
+          <label class="chk"><input id="set-aim-assist" type="checkbox" /> Aim Assist Snap (Flagged)</label>
+          <label class="chk"><input id="set-ext-win" type="checkbox" /> Extended Gate Window (+12T, Flagged)</label>
+        </div>
+
+        <div id="tab-editor" class="tab-panel">
+          <h3>Level Editor & Khronos glTF 2.0</h3>
+          <button id="btn-editor-load" class="btn full">Load Active Stage into Editor</button>
+          <button id="btn-editor-verify" class="btn primary full">Play-in-Place Verify</button>
+          <button id="btn-editor-undo" class="btn full">Undo Mutation</button>
+          <button id="btn-export-glb" class="btn full">Export Active Level (.glb)</button>
+          <pre id="editor-output" class="code-box">Ready.</pre>
+        </div>
+
+        <div id="tab-journal" class="tab-panel">
+          <h3>Stage-by-Stage Play Journal</h3>
+          <div id="journal-list" class="journal-list"></div>
+        </div>
+      </aside>
+    </main>
+
+    <script type="module" src="/dist/main.js"></script>
+  </body>
+</html>
