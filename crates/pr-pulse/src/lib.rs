@@ -11,7 +11,7 @@ pub use config::{
 };
 pub use optics::{
     ActivePulse, OcclusionEvent, PulseBounceEvent, PulseStopReason, PulseTrace,
-    PulseTrajectoryPoint, target_scripted_pose,
+    PulseTrajectoryPoint, evaluate_wind_at, target_scripted_pose,
 };
 pub use sim::{
     PendingDelayedEmission, PlayerState, SimEvent, SimulationError, SimulationWorld,

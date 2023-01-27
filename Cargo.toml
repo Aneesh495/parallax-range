@@ -11,6 +11,8 @@ members = [
     "crates/pr-editor",
     "crates/pr-blindplay",
     "crates/pr-server",
+    "crates/pr-verify",
+    "crates/pr-cli",
 ]
 
 [workspace.package]

@@ -1,0 +1,20 @@
+[package]
+name = "pr-verify"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+pr-math = { path = "../pr-math" }
+pr-world = { path = "../pr-world" }
+pr-pulse = { path = "../pr-pulse" }
+pr-gltf = { path = "../pr-gltf" }
+pr-campaign = { path = "../pr-campaign" }
+pr-replay = { path = "../pr-replay" }
+pr-editor = { path = "../pr-editor" }
+pr-render = { path = "../pr-render" }
+pr-blindplay = { path = "../pr-blindplay" }
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
