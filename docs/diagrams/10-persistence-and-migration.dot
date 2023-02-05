@@ -1,0 +1,16 @@
+digraph PersistenceRecovery {
+  rankdir=LR;
+  node [shape=box, style="rounded,filled", fillcolor="#f4f7fb", color="#2c4a70", fontname="Helvetica"];
+
+  v1 [label="Legacy v1 Level / Save"];
+  mig [label="migrate_v1_to_v2\nmigrate_save_v1_to_v2"];
+  cur [label="v2 Save State"];
+  bak [label="Copy save.json -> .bak"];
+  tmp [label="Write save.json.tmp"];
+  ren [label="Atomic Rename -> save.json"];
+  rec [label="load_or_recover_save\n(Fallback to verified .bak)", fillcolor="#eef6ee", color="#2d6a4f"];
+
+  v1 -> mig -> cur;
+  cur -> bak -> tmp -> ren;
+  tmp -> rec [style=dashed, label="on truncated primary"];
+}

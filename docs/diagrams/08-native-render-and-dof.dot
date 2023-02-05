@@ -1,0 +1,13 @@
+digraph RenderPipeline {
+  rankdir=LR;
+  node [shape=box, style="rounded,filled", fillcolor="#f4f7fb", color="#2c4a70", fontname="Helvetica"];
+
+  cam [label="RenderCamera / CameraTimeline\n(Pose, FOV, Focal U, Aperture)"];
+  sky [label="Sky Gradient & Mist Fog"];
+  rast [label="Software Z-Buffer Rasterizer\n(Opaque + Translucent)"];
+  dof [label="Circle-of-Confusion DOF Pass"];
+  hud [label="HUD, Pinned Wireframes\n& Pulse Arc Overlays"];
+  out [label="PNG Capture / G06 Bench"];
+
+  cam -> sky -> rast -> dof -> hud -> out;
+}

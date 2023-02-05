@@ -1,0 +1,16 @@
+digraph FinaleTiming {
+  rankdir=LR;
+  node [shape=box, style="rounded,filled", fillcolor="#f4f7fb", color="#2c4a70", fontname="Helvetica"];
+
+  sp [label="South Spawn\nFire SW-ZEN -> Drop Bridge Screen"];
+  mv [label="Cross Skybridge\nto North Vantage"];
+  dl [label="Fire DL-ZEN\n(Buffers 45T)"];
+  gt [label="Wait 33T -> Fire G-ZEN\n(Starts zenith_gate [32..48])"];
+  rf [label="Delayed Beam -> R-ZEN\nReflects around Blocked Shutter"];
+  ex [label="Exact dt=32 -> CORE-ZEN Hit -> Exit", fillcolor="#eef6ee", color="#2d6a4f"];
+  ms [label="+1T Variant dt=31 -> TargetRejected", fillcolor="#fde8e8", color="#9b1c1c"];
+
+  sp -> mv -> dl -> gt -> rf;
+  rf -> ex;
+  rf -> ms [style=dashed];
+}

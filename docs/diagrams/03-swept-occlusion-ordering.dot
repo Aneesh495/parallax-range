@@ -1,0 +1,21 @@
+digraph SweptOcclusion {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fillcolor="#f4f7fb", color="#2c4a70", fontname="Helvetica"];
+
+  seg [label="Substep Segment [p0 -> p1]"];
+  obs [label="Solid Obstacles & Platforms\n(swept_sphere_aabb)"];
+  scr [label="Active ProtectiveScreens\n(swept_sphere_obb)"];
+  tgt [label="Targets & Reflectors\n(swept_sphere_moving_sphere / OBB)"];
+  pick [label="Select Strictly Minimum t in [0, 1]", fillcolor="#fff3cd", color="#9c6f00"];
+  stop [label="Terminate & Record Occlusion", fillcolor="#fde8e8", color="#9b1c1c"];
+  act [label="Bounce or Gate/Bounce Check", fillcolor="#eef6ee", color="#2d6a4f"];
+
+  seg -> obs;
+  seg -> scr;
+  seg -> tgt;
+  obs -> pick;
+  scr -> pick;
+  tgt -> pick;
+  pick -> stop [label="Obstacle / Screen"];
+  pick -> act [label="Target / Reflector"];
+}

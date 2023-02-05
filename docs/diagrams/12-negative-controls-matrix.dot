@@ -1,0 +1,18 @@
+digraph NegativeControls {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fillcolor="#f4f7fb", color="#2c4a70", fontname="Helvetica"];
+
+  base [label="Verified ReplayBundle"];
+  nc1 [label="NC-01 Clipped Target + Rehash"];
+  nc2 [label="NC-02 Phantom Target + Rehash"];
+  nc3 [label="NC-03 Spliced Aim + Rehash"];
+  nc4 [label="NC-04 Inflated Score + Rehash"];
+  nc5 [label="NC-05 Forged Save Unlock"];
+  ver [label="verify_replay_bundle / verify_integrity\nMUST REJECT ALL 5", fillcolor="#fde8e8", color="#9b1c1c"];
+
+  base -> nc1 -> ver;
+  base -> nc2 -> ver;
+  base -> nc3 -> ver;
+  base -> nc4 -> ver;
+  nc5 -> ver;
+}

@@ -1,0 +1,12 @@
+digraph OracleVerify {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fillcolor="#f4f7fb", color="#2c4a70", fontname="Helvetica"];
+
+  pose [label="Shared Initial Eye & Aim Ray"];
+  main [label="pr-pulse (8 substeps/tick)"];
+  rk4 [label="pr-verify Oracle (64 substeps RK4)"];
+  cmp [label="Compare Endpoint (< 0.35U),\nBounces, and Activated Target", fillcolor="#eef6ee", color="#2d6a4f"];
+
+  pose -> main -> cmp;
+  pose -> rk4 -> cmp;
+}

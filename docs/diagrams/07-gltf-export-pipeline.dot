@@ -1,0 +1,13 @@
+digraph GltfPipeline {
+  rankdir=LR;
+  node [shape=box, style="rounded,filled", fillcolor="#f4f7fb", color="#2c4a70", fontname="Helvetica"];
+
+  lvl [label="LevelManifest\n(Platforms, Obstacles, Targets, Props)"];
+  mesh [label="Indexed Mesh Builder\n(Box / UV Sphere / Dish)"];
+  pbr [label="PBR MetallicRoughness\nMaterials & AlphaMode"];
+  glb [label="Khronos .glb Container\n(JSON + BIN Chunks)"];
+  val [label="validate_glb_bytes\n(Bounds, Version 2.0, Magic)", fillcolor="#eef6ee", color="#2d6a4f"];
+
+  lvl -> mesh -> glb -> val;
+  lvl -> pbr -> glb;
+}

@@ -1,0 +1,15 @@
+digraph ObjectiveDagFlow {
+  rankdir=LR;
+  node [shape=box, style="rounded,filled", fillcolor="#f4f7fb", color="#2c4a70", fontname="Helvetica"];
+
+  sw [label="PowerSwitch\n(Drops Screen)"];
+  gate [label="StartGate\n(Starts Clock)"];
+  core [label="Timed/Bounced Target\n(Checks Window & Bounces)"];
+  nc [label="Noncontact Check\n(!noncontact_violated)"];
+  exit [label="ExitZone Unlocked", fillcolor="#eef6ee", color="#2d6a4f"];
+
+  sw -> gate [label="depends_on"];
+  gate -> core [label="gate_window"];
+  nc -> core [label="noncontact_required"];
+  core -> exit [label="unlocks_exit"];
+}

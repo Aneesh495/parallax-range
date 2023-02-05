@@ -1,0 +1,12 @@
+digraph BlindPlayLoop {
+  rankdir=LR;
+  node [shape=box, style="rounded,filled", fillcolor="#f4f7fb", color="#2c4a70", fontname="Helvetica"];
+
+  var [label="Perturbed Level Variant\n(Multi-Seed Wind & Yaw)"];
+  agt [label="BlindPlayAgent\n(Jitter + Wind/Lead Heuristic)"];
+  a11y [label="ScopeSettings & Assists\n(reduced_shake, snap, ext_window)"];
+  tax [label="Error Taxonomy & Median Ticks\n+ Explicit Penalty Audit"];
+
+  var -> agt -> tax;
+  a11y -> agt;
+}

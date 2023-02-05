@@ -1,0 +1,19 @@
+digraph PulsePhysicsPipeline {
+  rankdir=LR;
+  node [shape=box, style="rounded,filled", fillcolor="#f4f7fb", color="#2c4a70", fontname="Helvetica"];
+  edge [color="#3b5978", fontname="Helvetica"];
+
+  inp [label="PlayerInputFrame\n(60 Hz)"];
+  sway [label="Scope Sway & Zeroing\n(pr-pulse::sway)"];
+  sub [label="8-Substep Integrator\n(gravity + crosswind + refract)"];
+  sweep [label="Continuous Swept Collision\n(AABB / OBB / Moving Sphere)"];
+  order [label="Min-t Occlusion Ordering\n(Obstacle vs Screen vs Target)"];
+  refl [label="SurveyReflector Bounce\n(v.reflect(n) * gain)"];
+  delay [label="DelayedCausalTrigger\n(PendingDelayedEmission)"];
+
+  inp -> sway -> sub -> sweep -> order;
+  order -> refl [label="reflector"];
+  refl -> sub [label="next substep"];
+  order -> delay [label="resonator"];
+  delay -> sub [label="tick + delay_ticks"];
+}
