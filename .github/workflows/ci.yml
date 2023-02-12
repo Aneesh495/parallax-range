@@ -1,0 +1,43 @@
+name: Parallax Range CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  verify:
+    name: Build, Test, and Verify (${{ matrix.os }})
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Build and typecheck web client
+        run: |
+          cd web
+          npm ci --no-audit --no-fund
+          npm run typecheck
+          npm run build
+
+      - name: Run workspace release tests
+        run: cargo test --workspace --release --locked
+
+      - name: Build CLI and run doctor, demo, acceptance, and negative controls
+        run: |
+          cargo build -p pr-cli --release --locked
+          ./target/release/parallax-range doctor
+          ./target/release/parallax-range demo --out runs/demo
+          ./target/release/parallax-range acceptance --out runs/acceptance
+          ./target/release/parallax-range verify --bundle runs/acceptance --run-negative-controls --out runs/verification.json
