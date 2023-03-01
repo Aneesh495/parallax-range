@@ -1,19 +1,29 @@
 //! Deterministic 3D math, continuous collision sweeps, camera timelines, and canonical hashing
 //! for the Parallax Range fictional physics and optics system.
 
+pub mod bvh;
+pub mod frustum;
 pub mod geom;
 pub mod hash;
+pub mod integrator;
 pub mod mat;
+pub mod optics_math;
 pub mod rng;
 pub mod spline;
 pub mod vec;
 
+pub use bvh::{BvhEntry, StaticBvh};
+pub use frustum::{ViewFrustum, project_aabb_ndc_bounds};
 pub use geom::{
     Aabb, Capsule, Obb, Plane, Ray, Segment, Sphere, SweepHit, swept_sphere_aabb,
     swept_sphere_moving_sphere, swept_sphere_obb, swept_sphere_sphere,
 };
 pub use hash::{CanonicalHasher, ScoreTieKey, TieBreakDecision, compare_score_tie_keys};
+pub use integrator::{IntegratorScheme, KinematicState, richardson_position_error, step_kinematic};
 pub use mat::{Mat3, Mat4, Quat, direction_from_yaw_pitch, yaw_pitch_from_direction};
+pub use optics_math::{
+    ZeroingSolution, estimate_scope_zeroing, fresnel_reflectance_schlick, parallax_offset_mrad,
+};
 pub use rng::{SplitMix64, Xorshift64, value_noise_2d, value_noise_3d};
 pub use spline::{CameraKeyframe, CameraSample, CameraTimeline, EasingCurve};
 pub use vec::{Vec2, Vec3, Vec4};
