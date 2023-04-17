@@ -2,6 +2,8 @@
 //! per-pulse trajectory overlays, and one-tick mistimed variant comparison.
 
 pub mod bundle;
+pub mod compact;
+pub mod diff;
 pub mod overlay;
 pub mod rewind;
 pub mod variant;
@@ -10,6 +12,8 @@ pub use bundle::{
     REPLAY_SCHEMA_VERSION, ReplayBundle, ReplayVerificationReport, ReplayVerifyError,
     hash_inputs, hash_level, record_replay_bundle, verify_replay_bundle,
 };
+pub use compact::{CompactInputRun, CompactInputStream, compress_inputs, decompress_inputs};
+pub use diff::{ReplayDiffReport, ReplayDivergencePoint, diff_replays};
 pub use overlay::{PulseOverlayFrame, extract_pulse_overlays};
 pub use rewind::{ReplayPlayer, ReplaySnapshot};
 pub use variant::{MistimedComparison, build_one_tick_mistimed_variant, compare_exact_and_mistimed};
@@ -55,5 +59,12 @@ mod tests {
             cmp
         );
         verify_replay_bundle(&mistimed).unwrap();
+
+        let diff = diff_replays(&exact, &mistimed).unwrap();
+        assert!(diff.first_divergence.is_some());
+        let compacted = compress_inputs(&exact.inputs);
+        assert!(compacted.runs.len() < exact.inputs.len());
+        let restored = decompress_inputs(&compacted).unwrap();
+        assert_eq!(restored.len(), exact.inputs.len());
     }
 }
