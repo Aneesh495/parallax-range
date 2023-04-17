@@ -3,6 +3,8 @@
 
 pub mod builder;
 pub mod catalog;
+pub mod challenge;
+pub mod export_journal;
 pub mod journal;
 pub mod levels_ch01;
 pub mod levels_ch02;
@@ -12,17 +14,23 @@ pub mod levels_ch05;
 pub mod levels_ch06;
 pub mod persistence;
 pub mod practice;
+pub mod route_graph;
 pub mod scoring;
+pub mod story_notes;
 
 pub use builder::{
     AuthoredStage, ReferenceAction, ReferenceSolutionPlan, solve_aim_angles_for_point,
     synthesize_reference_inputs,
 };
 pub use catalog::{CAMPAIGN_LEVEL_COUNT, CampaignCatalog};
+pub use challenge::{ChallengeModifier, MedalRank, apply_challenge_modifier, evaluate_medal_rank};
+pub use export_journal::export_journal_csv;
 pub use journal::{CampaignPlayJournal, PlayJournalEntry, RouteWaypointSummary};
 pub use persistence::{
     CampaignSaveState, CampaignSaveStateV1, LevelProgressRecord, PersistenceError,
     SAVE_SCHEMA_VERSION, load_or_recover_save, migrate_save_v1_to_v2, save_state_atomic,
 };
 pub use practice::{PracticeKind, generate_practice_lane};
+pub use route_graph::{ChapterRouteProgress, summarize_chapter_routes};
 pub use scoring::{LevelScoreBreakdown, compute_level_score};
+pub use story_notes::{ChapterDossier, chapter_dossiers};
