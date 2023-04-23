@@ -205,5 +205,10 @@ mod tests {
         let a11y = run_accessibility_validation(&catalog);
         assert_eq!(a11y.len(), 3);
         assert!(a11y.iter().all(|r| r.aim_assist_penalty_recorded && r.extended_window_assist_recorded));
+
+        let curve = crate::curriculum_audit::analyze_curriculum_curve(&catalog, &suite);
+        assert!(curve.range_non_decreasing_from_ch1_to_ch6);
+        let hist = crate::heatmap::summarize_error_histogram(&suite);
+        assert!(hist.total_errors < 10_000);
     }
 }
