@@ -458,6 +458,15 @@ mod tests {
 
         let verify = verify_acceptance_bundle(&out, true).expect("verify succeeds");
         assert!(verify.all_verified, "errors: {:?}", verify.errors);
+
+        let md = crate::evidence_report::format_acceptance_markdown(&summary);
+        assert!(md.contains("G01") && md.contains("G06"));
+        let fuzz = crate::fuzz_invariants::run_deterministic_fuzz_invariants(
+            &CampaignCatalog::load_default().stages[0].level,
+            200,
+            2026,
+        );
+        assert!(fuzz.all_passed);
         let _ = fs::remove_dir_all(&out);
     }
 }
