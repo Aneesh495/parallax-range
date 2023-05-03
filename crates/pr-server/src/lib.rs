@@ -1,8 +1,10 @@
 //! Local HTTP + WebSocket server wiring the Parallax Range WebGL2 client directly
 //! to the Rust simulation, campaign progression, replay verifier, editor, glTF, and render core.
 
+pub mod metrics;
 pub mod routes;
 pub mod state;
 
+pub use metrics::{ServerMetricsResponse, api_session_metrics};
 pub use routes::{build_router, serve_app};
 pub use state::{AppState, WorldSnapshot};
