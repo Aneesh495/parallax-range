@@ -6,6 +6,8 @@ import {
   mat4Perspective,
   projectToScreen,
 } from "./math3d.js";
+import { createOctahedronMesh, createSphereMesh, type MeshBuffers } from "./meshes.js";
+import { ParticlePool } from "./particles.js";
 import type { LevelManifest, Vec3, WorldSnapshot, ZoomStep } from "./types.js";
 
 const VERT_SRC = `#version 300 es
@@ -66,6 +68,9 @@ export class CityViewport3D {
   private prog: WebGLProgram;
   private boxVao: WebGLVertexArrayObject;
   private boxCount = 36;
+  private sphereMesh: MeshBuffers;
+  private octMesh: MeshBuffers;
+  public particles = new ParticlePool();
 
   private uVp: WebGLUniformLocation;
   private uModel: WebGLUniformLocation;
@@ -99,6 +104,8 @@ export class CityViewport3D {
     this.uDofAperture = gl.getUniformLocation(this.prog, "u_dof_aperture")!;
 
     this.boxVao = this.createUnitBoxVao();
+    this.sphereMesh = createSphereMesh(gl, 8, 12);
+    this.octMesh = createOctahedronMesh(gl);
   }
 
   private createProgram(vsSrc: string, fsSrc: string): WebGLProgram {
@@ -272,14 +279,37 @@ export class CityViewport3D {
       drawBox(c, idQ, he, [obs.color_rgb[0], obs.color_rgb[1], obs.color_rgb[2], 1.0]);
     }
 
-    // Targets.
+    // Targets rendered with class-distinct 3D silhouettes.
     for (const t of snap.target_poses) {
       const def = level.targets.find((d) => d.id === t.id);
       const he = def?.pinned_geometry.wireframe_half_extents ?? { x: 0.9, y: 0.9, z: 0.9 };
       const col: [number, number, number, number] = t.activated
         ? [0.22, 0.95, 0.55, 1.0]
         : [t.accent_rgb[0], t.accent_rgb[1], t.accent_rgb[2], 1.0];
-      drawBox(t.position, t.orientation, he, col);
+      if (t.class === "OptionalCollectible") {
+        gl.bindVertexArray(this.octMesh.vao);
+        gl.uniformMatrix4fv(this.uModel, false, mat4FromTrs(t.position, t.orientation, he));
+        gl.uniform4f(this.uColor, col[0], col[1], col[2], col[3]);
+        gl.drawElements(gl.TRIANGLES, this.octMesh.indexCount, gl.UNSIGNED_SHORT, 0);
+        gl.bindVertexArray(this.boxVao);
+      } else if (t.class === "Drone" || t.class === "Sensor" || t.class === "DelayedCausalTrigger") {
+        gl.bindVertexArray(this.sphereMesh.vao);
+        gl.uniformMatrix4fv(this.uModel, false, mat4FromTrs(t.position, t.orientation, he));
+        gl.uniform4f(this.uColor, col[0], col[1], col[2], col[3]);
+        gl.drawElements(gl.TRIANGLES, this.sphereMesh.indexCount, gl.UNSIGNED_SHORT, 0);
+        gl.bindVertexArray(this.boxVao);
+      } else {
+        drawBox(t.position, t.orientation, he, col);
+      }
+    }
+
+    // Active spectacle particles.
+    if (snap.settings.spectacle_effects) {
+      this.particles.step(1 / 60);
+      for (const pt of this.particles.particles) {
+        const a = Math.max(0.1, 1.0 - pt.life / pt.maxLife);
+        drawBox(pt.pos, idQ, { x: 0.14, y: 0.14, z: 0.14 }, [pt.color[0], pt.color[1], pt.color[2], a]);
+      }
     }
 
     // Active pulses in flight.

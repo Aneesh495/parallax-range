@@ -1,4 +1,6 @@
 import { PulseAudioEngine } from "./audio.js";
+import { drawObjectiveDagCanvas } from "./dag_canvas.js";
+import { formatEditorLevelSummary } from "./editor_ui.js";
 import { InputController } from "./input.js";
 import { CityViewport3D } from "./renderer3d.js";
 import type {
@@ -113,6 +115,10 @@ class ParallaxRangeApp {
 
   private renderDag(): void {
     if (!this.activeLevel || !this.snapshot) return;
+    const dagCanvas = document.getElementById("dag-canvas") as HTMLCanvasElement | null;
+    if (dagCanvas) {
+      drawObjectiveDagCanvas(dagCanvas, this.activeLevel, this.snapshot);
+    }
     this.dagListEl.innerHTML = this.activeLevel.objective_dag.nodes
       .map((n) => {
         const st = this.snapshot?.objective_statuses[n.id] ?? "Locked";
@@ -242,7 +248,7 @@ class ParallaxRangeApp {
         method: "POST",
         body: JSON.stringify({ level_id: id }),
       });
-      this.editorOutputEl.textContent = `Loaded ${res.level.id} into editor (${res.level.targets.length} targets).`;
+      this.editorOutputEl.textContent = formatEditorLevelSummary(res.level);
     };
 
     document.getElementById("btn-editor-verify")!.onclick = async () => {
@@ -278,6 +284,10 @@ class ParallaxRangeApp {
     }
     if (next.shots_hit > this.prevHitCount) {
       this.audio.playTargetHit();
+      const hitTarget = next.target_poses.find((t) => t.activated);
+      if (hitTarget) {
+        this.viewport.particles.spawnBurst(hitTarget.position, [0.25, 0.96, 0.56], 10, next.settings.reduced_shake);
+      }
     }
     for (const ev of next.recent_events) {
       if (ev.tick === next.tick - 1) {
