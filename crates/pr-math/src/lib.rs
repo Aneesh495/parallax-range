@@ -8,7 +8,9 @@ pub mod hash;
 pub mod integrator;
 pub mod mat;
 pub mod optics_math;
+pub mod polynomial;
 pub mod rng;
+pub mod spectral;
 pub mod spline;
 pub mod vec;
 
@@ -24,7 +26,12 @@ pub use mat::{Mat3, Mat4, Quat, direction_from_yaw_pitch, yaw_pitch_from_directi
 pub use optics_math::{
     ZeroingSolution, estimate_scope_zeroing, fresnel_reflectance_schlick, parallax_offset_mrad,
 };
+pub use polynomial::{
+    BallisticArcSolution, find_root_bracketed, solve_ballistic_launch, solve_cubic_real,
+    solve_quadratic_real,
+};
 pub use rng::{SplitMix64, Xorshift64, value_noise_2d, value_noise_3d};
+pub use spectral::{ExponentialSmoother, SignalStats, SpectralBin, compute_dft_spectrum, summarize_signal_spectrum};
 pub use spline::{CameraKeyframe, CameraSample, CameraTimeline, EasingCurve};
 pub use vec::{Vec2, Vec3, Vec4};
 
