@@ -172,5 +172,20 @@ mod tests {
         let rep = cull_level_against_frustum(&level, &fr);
         assert_eq!(rep.visible_skyline_indices, vec![0]);
         assert_eq!(rep.culled_skyline_count, 1);
+
+        let rt_fb = crate::raytracer::raytrace_level_scene(
+            &level,
+            &cam,
+            0.0,
+            &crate::raytracer::RaytracerConfig {
+                width: 80,
+                height: 45,
+                max_reflection_depth: 2,
+                supersample_2x2: false,
+                enable_shadows: true,
+            },
+        )
+        .unwrap();
+        assert_eq!(rt_fb.width, 80);
     }
 }
