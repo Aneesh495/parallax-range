@@ -2,6 +2,7 @@
 //! for Parallax Range elevated city levels and puzzle props.
 
 pub mod animation;
+pub mod city_meshes;
 pub mod exporter;
 pub mod lod;
 pub mod mesh;
@@ -10,6 +11,10 @@ pub mod reader;
 pub mod validator;
 
 pub use animation::{GltfAnimationTrack, sample_target_animation_track};
+pub use city_meshes::{
+    build_anemometer_mast_mesh, build_parabolic_arch_mesh, build_setback_spire_mesh,
+    build_suspension_pylon_mesh,
+};
 pub use exporter::{GltfExportStats, export_level_glb, export_level_gltf_json};
 pub use lod::{LevelTriangleBudget, MeshLodTier, build_sphere_lod, estimate_level_triangle_budget};
 pub use mesh::{MeshPrimitiveData, build_box_mesh, build_dish_mesh, build_sphere_mesh};
