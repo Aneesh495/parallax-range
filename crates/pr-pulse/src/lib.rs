@@ -3,20 +3,25 @@
 
 pub mod acoustics;
 pub mod config;
+pub mod controller_map;
 pub mod diagnostics;
 pub mod inverse_solver;
+pub mod optical_materials;
 pub mod optics;
 pub mod rangefinder;
 pub mod sim;
 pub mod spectacle;
 pub mod sway;
+pub mod wind_shear;
 
 pub use acoustics::{DelayedBufferStatus, compute_optimal_gate_delay_offset, inspect_delayed_resonators};
 pub use config::{
     CONFIG_VERSION, PlayerInputFrame, PulsePhysicsConfig, ScopeSettings, ZoomStep,
 };
+pub use controller_map::{ControllerProfile, StickCurveMode};
 pub use diagnostics::{ShotBallisticSummary, summarize_pulse_trace};
 pub use inverse_solver::{MovingInterceptSolution, solve_moving_target_intercept};
+pub use optical_materials::OpticalSurfaceMaterial;
 pub use optics::{
     ActivePulse, OcclusionEvent, PulseBounceEvent, PulseStopReason, PulseTrace,
     PulseTrajectoryPoint, evaluate_wind_at, target_scripted_pose,
@@ -27,3 +32,4 @@ pub use sim::{
 };
 pub use spectacle::{SpectacleBurstKind, SpectacleCue, extract_spectacle_cues};
 pub use sway::{ScopeSwayState, compute_aim_ray};
+pub use wind_shear::{WindShearSample, sample_boundary_layer_wind, sample_wind_column};
