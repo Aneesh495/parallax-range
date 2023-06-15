@@ -4,6 +4,7 @@
 pub mod bundle;
 pub mod compact;
 pub mod diff;
+pub mod forensics;
 pub mod overlay;
 pub mod rewind;
 pub mod variant;
@@ -14,6 +15,9 @@ pub use bundle::{
 };
 pub use compact::{CompactInputRun, CompactInputStream, compress_inputs, decompress_inputs};
 pub use diff::{ReplayDiffReport, ReplayDivergencePoint, diff_replays};
+pub use forensics::{
+    PulseForensicRecord, ReplayForensicReport, audit_replay_forensics, render_trajectory_svg,
+};
 pub use overlay::{PulseOverlayFrame, extract_pulse_overlays};
 pub use rewind::{ReplayPlayer, ReplaySnapshot};
 pub use variant::{MistimedComparison, build_one_tick_mistimed_variant, compare_exact_and_mistimed};
@@ -66,5 +70,10 @@ mod tests {
         assert!(compacted.runs.len() < exact.inputs.len());
         let restored = decompress_inputs(&compacted).unwrap();
         assert_eq!(restored.len(), exact.inputs.len());
+
+        let forensic = audit_replay_forensics(&exact);
+        assert!(forensic.all_physically_plausible);
+        let svg = render_trajectory_svg(&exact, 640, 480);
+        assert!(svg.contains("<polyline"));
     }
 }
