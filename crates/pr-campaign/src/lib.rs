@@ -14,6 +14,7 @@ pub mod levels_ch05;
 pub mod levels_ch06;
 pub mod persistence;
 pub mod practice;
+pub mod practice_pack;
 pub mod route_graph;
 pub mod scoring;
 pub mod story_notes;
@@ -31,6 +32,10 @@ pub use persistence::{
     SAVE_SCHEMA_VERSION, load_or_recover_save, migrate_save_v1_to_v2, save_state_atomic,
 };
 pub use practice::{PracticeKind, generate_practice_lane};
+pub use practice_pack::{
+    PracticeDifficultyTier, PracticeScenarioKind, PracticeSuiteReport, audit_practice_suite,
+    generate_practice_scenario, generate_practice_suite,
+};
 pub use route_graph::{ChapterRouteProgress, summarize_chapter_routes};
 pub use scoring::{LevelScoreBreakdown, compute_level_score};
 pub use story_notes::{ChapterDossier, chapter_dossiers};
