@@ -4,6 +4,7 @@
 pub mod builder;
 pub mod catalog;
 pub mod challenge;
+pub mod district_props;
 pub mod export_journal;
 pub mod journal;
 pub mod levels_ch01;
@@ -25,6 +26,10 @@ pub use builder::{
 };
 pub use catalog::{CAMPAIGN_LEVEL_COUNT, CampaignCatalog};
 pub use challenge::{ChallengeModifier, MedalRank, apply_challenge_modifier, evaluate_medal_rank};
+pub use district_props::{
+    DistrictArchProfile, DistrictSkylineAudit, district_arch_profile,
+    filter_props_outside_play_corridor, generate_district_skyline,
+};
 pub use export_journal::export_journal_csv;
 pub use journal::{CampaignPlayJournal, PlayJournalEntry, RouteWaypointSummary};
 pub use persistence::{
