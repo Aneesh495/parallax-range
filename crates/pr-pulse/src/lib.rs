@@ -2,6 +2,7 @@
 //! reflector bounces, refracting fields, start-gated windows, and delayed causal triggers.
 
 pub mod acoustics;
+pub mod ballistic_table;
 pub mod config;
 pub mod controller_map;
 pub mod diagnostics;
@@ -9,12 +10,14 @@ pub mod inverse_solver;
 pub mod optical_materials;
 pub mod optics;
 pub mod rangefinder;
+pub mod refraction_optics;
 pub mod sim;
 pub mod spectacle;
 pub mod sway;
 pub mod wind_shear;
 
 pub use acoustics::{DelayedBufferStatus, compute_optimal_gate_delay_offset, inspect_delayed_resonators};
+pub use ballistic_table::{BallisticLookupTable, BallisticTableRow, InterpolatedHoldSolution};
 pub use config::{
     CONFIG_VERSION, PlayerInputFrame, PulsePhysicsConfig, ScopeSettings, ZoomStep,
 };
@@ -27,6 +30,10 @@ pub use optics::{
     PulseTrajectoryPoint, evaluate_wind_at, target_scripted_pose,
 };
 pub use rangefinder::{RangefinderReading, sample_scope_rangefinder};
+pub use refraction_optics::{
+    SnellInterfaceResult, VolumetricBendingReport, estimate_field_dispersion_mrad,
+    evaluate_snell_interface, trace_volumetric_refraction,
+};
 pub use sim::{
     PendingDelayedEmission, PlayerState, SimEvent, SimulationError, SimulationWorld,
 };
