@@ -2,6 +2,7 @@
 //! periodic/scripted motion, objective DAGs, and geometry validation for Parallax Range.
 
 pub mod architecture;
+pub mod city_grid;
 pub mod dag;
 pub mod dag_analysis;
 pub mod level;
@@ -9,10 +10,15 @@ pub mod migration;
 pub mod motion;
 pub mod presets;
 pub mod target;
+pub mod telemetry_schema;
 pub mod validate;
 pub mod weather_field;
 
 pub use architecture::{GantrySpanSpec, build_gantry_span};
+pub use city_grid::{
+    CityZoneAudit, CityZoneGraph, ElevationTier, LocomotionEnvelope, WalkableEdge,
+    WindExposureBand, ZoneCell,
+};
 pub use dag::{DagError, ObjectiveDag, ObjectiveNode, ObjectiveStatus};
 pub use dag_analysis::{DagTopologyReport, analyze_dag_topology, collect_prerequisites};
 pub use level::{
@@ -25,6 +31,11 @@ pub use motion::{PeriodicTrack, PeriodicWaveform, ScriptedRoute, ScriptedWaypoin
 pub use presets::{ScopeHardwarePreset, ScopeHardwareProfile};
 pub use target::{
     DelayedEmitterSpec, PinnedTargetGeometry, TargetClass, TargetEntity, TargetShape,
+};
+pub use telemetry_schema::{
+    ChapterDifficultyEnvelope, LevelEnvelopeAudit, MechanicConsistencyFinding,
+    TELEMETRY_SCHEMA_VERSION, TelemetryFrameDiff, TelemetryStateCounts, TickTelemetryPacket,
+    audit_level_envelope, chapter_difficulty_envelope, summarize_chapter_difficulty_profiles,
 };
 pub use validate::{LevelValidationError, validate_level};
 pub use weather_field::{LayeredWeatherField, WeatherCell, WeatherCellKind};
