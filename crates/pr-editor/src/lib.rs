@@ -3,6 +3,8 @@
 
 pub mod audit;
 pub mod diagnostics;
+pub mod route_validator;
+pub mod serializer;
 pub mod session;
 pub mod templates;
 
@@ -11,6 +13,13 @@ pub use audit::{
     audit_layout_uniqueness,
 };
 pub use diagnostics::{LevelDesignDiagnostics, TargetSightlineReport, analyze_level_design};
+pub use route_validator::{
+    RouteReachabilityReport, VantageSightCheck, audit_all_stage_routes, validate_level_routes,
+};
+pub use serializer::{
+    AuthoredStageBundle, EditorLintFinding, EditorSerializeError, LevelRevisionDiff, LintSeverity,
+    diff_level_revisions, hash_authored_stage, lint_level_manifest,
+};
 pub use session::{EditorCommand, EditorError, EditorSession, PlayInPlaceReport};
 pub use templates::{
     cmd_insert_parapet_wall, cmd_insert_protective_screen, cmd_insert_refracting_zone,
