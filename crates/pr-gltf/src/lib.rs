@@ -8,6 +8,7 @@ pub mod lod;
 pub mod mesh;
 pub mod props;
 pub mod reader;
+pub mod scene_validator;
 pub mod validator;
 
 pub use animation::{GltfAnimationTrack, sample_target_animation_track};
@@ -20,4 +21,8 @@ pub use lod::{LevelTriangleBudget, MeshLodTier, build_sphere_lod, estimate_level
 pub use mesh::{MeshPrimitiveData, build_box_mesh, build_dish_mesh, build_sphere_mesh};
 pub use props::{build_octahedron_prism, build_target_class_mesh, merge_primitives};
 pub use reader::{ParsedGlbSummary, inspect_glb_bytes};
+pub use scene_validator::{
+    DeepGltfSceneAudit, DeepSceneError, PrimitiveGeometryReport, audit_exported_level_gltf,
+    validate_gltf_json_deep, validate_mesh_winding_and_bounds,
+};
 pub use validator::{GlbValidationError, GlbValidationReport, validate_glb_bytes};

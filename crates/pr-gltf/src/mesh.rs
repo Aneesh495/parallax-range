@@ -112,7 +112,12 @@ pub fn build_sphere_mesh(radius: f64, rings: usize, sectors: usize) -> MeshPrimi
             let b = (i + 1) * stride + j;
             let c = (i + 1) * stride + (j + 1);
             let d = i * stride + (j + 1);
-            indices.extend_from_slice(&[a, b, d, b, c, d]);
+            if i > 0 {
+                indices.extend_from_slice(&[a, d, b]);
+            }
+            if i + 1 < rings as u16 {
+                indices.extend_from_slice(&[d, c, b]);
+            }
         }
     }
 
