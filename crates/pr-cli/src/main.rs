@@ -1,5 +1,7 @@
 use anyhow::{Context, Result, bail};
 use clap::{Parser, Subcommand};
+
+mod formatters;
 use pr_blindplay::{run_accessibility_validation, run_blind_play_suite};
 use pr_campaign::{CampaignCatalog, PracticeKind, generate_practice_lane, synthesize_reference_inputs};
 use pr_editor::{EditorSession, audit_campaign_coverage, audit_layout_uniqueness};
@@ -308,10 +310,7 @@ async fn main() -> Result<()> {
             let a11y = run_accessibility_validation(&catalog);
             fs::write(out.join("blind_play_report.json"), serde_json::to_vec_pretty(&suite)?)?;
             fs::write(out.join("accessibility_report.json"), serde_json::to_vec_pretty(&a11y)?)?;
-            println!(
-                "Blind-play suite: {}/{} completions across {} trials; {} accessibility audits passed",
-                suite.total_completions, suite.total_trials, suite.seeds_per_level, a11y.len()
-            );
+            print!("{}", formatters::format_blindplay_ascii_table(&suite, &a11y));
             Ok(())
         }
         Commands::Bench { frames, out } => {
@@ -319,12 +318,7 @@ async fn main() -> Result<()> {
             let finale = &catalog.find("ch06_06").context("missing ch06_06")?.level;
             let report = run_skyline_render_benchmark(finale, frames)?;
             fs::write(out.join("render_benchmark.json"), serde_json::to_vec_pretty(&report)?)?;
-            for p in &report.presets {
-                println!(
-                    "{:?} ({}x{}, {} spires): p50={:.2}ms p95={:.2}ms max={:.2}ms ({} tris)",
-                    p.preset, p.width, p.height, p.spire_count, p.p50_ms, p.p95_ms, p.max_ms, p.avg_triangles_per_frame
-                );
-            }
+            print!("{}", formatters::format_bench_ascii_table(&report));
             Ok(())
         }
         Commands::Replay { bundle } => {
@@ -359,6 +353,8 @@ async fn main() -> Result<()> {
             let summary = run_acceptance_campaign(&acc_dir).map_err(|e| anyhow::anyhow!(e))?;
             let ver = verify_acceptance_bundle(&acc_dir, true).map_err(|e| anyhow::anyhow!(e))?;
             fs::write(out.join("verification_summary.json"), serde_json::to_vec_pretty(&ver)?)?;
+            println!("{}", formatters::format_acceptance_compact(&summary));
+            println!("{}", formatters::format_verification_summary(&ver));
             if !summary.all_gates_passed || !ver.all_verified {
                 bail!("release gate failed");
             }
