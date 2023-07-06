@@ -1,3 +1,6 @@
+import { drawTacticalBallisticOverlay } from "./ballistics_hud.js";
+import { CameraFlythroughController } from "./camera_flythrough.js";
+import { drawEditorSightlineGizmos } from "./editor_gizmos.js";
 import {
   directionFromYawPitch,
   mat4FromTrs,
@@ -8,6 +11,7 @@ import {
 } from "./math3d.js";
 import { createOctahedronMesh, createSphereMesh, type MeshBuffers } from "./meshes.js";
 import { ParticlePool } from "./particles.js";
+import { drawAtmosphericScopeHorizon } from "./skybox.js";
 import type { LevelManifest, Vec3, WorldSnapshot, ZoomStep } from "./types.js";
 
 const VERT_SRC = `#version 300 es
@@ -71,6 +75,8 @@ export class CityViewport3D {
   private sphereMesh: MeshBuffers;
   private octMesh: MeshBuffers;
   public particles = new ParticlePool();
+  public flythrough = new CameraFlythroughController();
+  public showGizmos = false;
 
   private uVp: WebGLUniformLocation;
   private uModel: WebGLUniformLocation;
@@ -193,20 +199,28 @@ export class CityViewport3D {
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
 
-    const eye: Vec3 = {
+    let eye: Vec3 = {
       x: snap.player_position.x,
       y: snap.player_position.y + 1.65,
       z: snap.player_position.z,
     };
-    const effYaw = snap.player_yaw + snap.sway_offset[0];
-    const effPitch = snap.player_pitch + snap.sway_offset[1];
+    let effYaw = snap.player_yaw + snap.sway_offset[0];
+    let effPitch = snap.player_pitch + snap.sway_offset[1];
+    let fovDeg = zoomFovDeg(snap.settings.zoom);
+    const orbitPose = this.flythrough.advance(1);
+    if (orbitPose) {
+      eye = orbitPose.position;
+      effYaw = orbitPose.yawRad;
+      effPitch = orbitPose.pitchRad;
+      fovDeg = orbitPose.fovDeg;
+    }
     const lookDir = directionFromYawPitch(effYaw, effPitch);
     const lookAt: Vec3 = {
       x: eye.x + lookDir.x * 20,
       y: eye.y + lookDir.y * 20,
       z: eye.z + lookDir.z * 20,
     };
-    const fovRad = (zoomFovDeg(snap.settings.zoom) * Math.PI) / 180;
+    const fovRad = (fovDeg * Math.PI) / 180;
     const vp = mat4Mul(
       mat4Perspective(fovRad, w / Math.max(h, 1), 0.2, 420.0),
       mat4LookAt(eye, lookAt)
@@ -354,7 +368,7 @@ export class CityViewport3D {
     }
     gl.depthMask(true);
 
-    this.drawHudOverlay(level, snap, vp, eye, w, h, showReplayOverlay);
+    this.drawHudOverlay(level, snap, vp, eye, effYaw, effPitch, w, h, showReplayOverlay);
   }
 
   private drawHudOverlay(
@@ -362,12 +376,20 @@ export class CityViewport3D {
     snap: WorldSnapshot,
     vp: Float32Array,
     eye: Vec3,
+    effYaw: number,
+    effPitch: number,
     w: number,
     h: number,
     showReplayOverlay: boolean
   ): void {
     const ctx = this.hud;
     ctx.clearRect(0, 0, w, h);
+
+    drawAtmosphericScopeHorizon(ctx, w, h, level, effYaw, effPitch, snap.tick);
+    drawTacticalBallisticOverlay(ctx, w, h, level, snap);
+    if (this.showGizmos) {
+      drawEditorSightlineGizmos(ctx, vp, w, h, level, snap);
+    }
 
     // Pinned target geometry brackets & rangefinder readouts.
     ctx.font = "600 11px ui-monospace, SFMono-Regular, monospace";

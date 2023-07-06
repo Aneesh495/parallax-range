@@ -2,7 +2,10 @@ import { PulseAudioEngine } from "./audio.js";
 import { drawObjectiveDagCanvas } from "./dag_canvas.js";
 import { formatEditorLevelSummary } from "./editor_ui.js";
 import { InputController } from "./input.js";
+import { fetchStageInspectorReport, formatInspectorBundleText } from "./inspector_panel.js";
 import { CityViewport3D } from "./renderer3d.js";
+import { formatReplaySummaryText } from "./replay_inspector.js";
+import { TelemetrySparklineHistory, drawPulseElevationMiniPlot } from "./telemetry_charts.js";
 import type {
   CampaignSummaryItem,
   LevelManifest,
@@ -26,6 +29,7 @@ class ParallaxRangeApp {
   private viewport: CityViewport3D;
   private input: InputController;
   private audio = new PulseAudioEngine();
+  private telemetry = new TelemetrySparklineHistory();
 
   private activeLevel: LevelManifest | null = null;
   private snapshot: WorldSnapshot | null = null;
@@ -98,6 +102,12 @@ class ParallaxRangeApp {
     this.snapshot = resp.snapshot;
     this.prevPulseCount = resp.snapshot.pulse_overlays.length;
     this.prevHitCount = resp.snapshot.shots_hit;
+    this.telemetry.clear();
+    this.telemetry.pushSnapshot(resp.snapshot);
+    this.viewport.flythrough.configureDefaultOrbit(
+      { x: 0, y: 3, z: -18 },
+      46
+    );
     this.syncSettingsControls(resp.snapshot.settings);
     this.renderDag();
   }
@@ -125,6 +135,15 @@ class ParallaxRangeApp {
         return `<div class="dag-node dag-${st.toLowerCase()}"><strong>${n.id}</strong> [${st}] - ${n.label}</div>`;
       })
       .join("");
+    const telCanvas = document.getElementById("telemetry-canvas") as HTMLCanvasElement | null;
+    if (telCanvas) {
+      this.telemetry.pushSnapshot(this.snapshot);
+      this.telemetry.drawChart(telCanvas);
+    }
+    const replayPlot = document.getElementById("replay-plot-canvas") as HTMLCanvasElement | null;
+    if (replayPlot) {
+      drawPulseElevationMiniPlot(replayPlot, this.snapshot.pulse_overlays);
+    }
   }
 
   private syncSettingsControls(s: ScopeSettings): void {
@@ -191,6 +210,12 @@ class ParallaxRangeApp {
 
     document.getElementById("btn-practice-wind")!.onclick = () => void this.startPractice("WindDriftLane");
     document.getElementById("btn-practice-refl")!.onclick = () => void this.startPractice("ReflectorBounceLane");
+    document.getElementById("btn-flythrough")!.onclick = (e) => {
+      this.viewport.flythrough.active = !this.viewport.flythrough.active;
+      (e.target as HTMLButtonElement).textContent = this.viewport.flythrough.active
+        ? "Stop Orbit"
+        : "Orbit Camera";
+    };
 
     document.getElementById("btn-load-finale-replay")!.onclick = async () => {
       const resp = await apiJson<{
@@ -229,6 +254,9 @@ class ParallaxRangeApp {
         method: "POST",
         body: JSON.stringify({ tick, use_mistimed: this.replayMistimed }),
       });
+      if (this.snapshot) {
+        this.replayInfoEl.textContent = formatReplaySummaryText(this.snapshot, this.replayMistimed);
+      }
       this.renderDag();
     };
 
@@ -263,6 +291,21 @@ class ParallaxRangeApp {
       await apiJson("/api/editor/undo", { method: "POST", body: "{}" });
       this.editorOutputEl.textContent = "Undid last editor mutation.";
     };
+
+    document.getElementById("btn-editor-inspect")?.addEventListener("click", async () => {
+      const id = this.activeLevel?.id ?? "ch01_01";
+      const report = await fetchStageInspectorReport(id);
+      this.editorOutputEl.textContent = formatInspectorBundleText(report);
+    });
+
+    document.getElementById("btn-toggle-gizmos")?.addEventListener("click", () => {
+      this.viewport.showGizmos = !this.viewport.showGizmos;
+      this.editorOutputEl.textContent = `Sightline gizmos: ${this.viewport.showGizmos ? "ON" : "OFF"}`;
+    });
+
+    document.getElementById("btn-export-journal-csv")?.addEventListener("click", () => {
+      window.open("/api/inspector/journal.csv", "_blank");
+    });
 
     document.getElementById("btn-export-glb")!.onclick = () => {
       const id = this.activeLevel?.id ?? "ch01_01";
