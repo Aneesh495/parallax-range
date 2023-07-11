@@ -2,6 +2,8 @@
 //! for the Parallax Range fictional physics and optics system.
 
 pub mod bvh;
+pub mod color;
+pub mod filters;
 pub mod frustum;
 pub mod geom;
 pub mod hash;
@@ -10,11 +12,18 @@ pub mod mat;
 pub mod optics_math;
 pub mod polynomial;
 pub mod rng;
+pub mod robust_geom;
 pub mod spectral;
 pub mod spline;
 pub mod vec;
 
 pub use bvh::{BvhEntry, StaticBvh};
+pub use color::{
+    OkLab, lerp_srgb_oklab, linear_rgb_to_oklab, linear_rgb_to_srgb, linear_to_srgb,
+    oklab_to_linear_rgb, pick_accessible_reticle_color, relative_luminance_srgb,
+    srgb_rgb_to_linear, srgb_to_linear, wcag_contrast_ratio,
+};
+pub use filters::{BiquadLowPass, CriticallyDampedSpring1D, KalmanTracker3D, savitzky_golay_5pt};
 pub use frustum::{ViewFrustum, project_aabb_ndc_bounds};
 pub use geom::{
     Aabb, Capsule, Obb, Plane, Ray, Segment, Sphere, SweepHit, swept_sphere_aabb,
@@ -31,6 +40,11 @@ pub use polynomial::{
     solve_quadratic_real,
 };
 pub use rng::{SplitMix64, Xorshift64, value_noise_2d, value_noise_3d};
+pub use robust_geom::{
+    MeshMassProperties, SegmentClosestPair, TriangleRayHit, capsule_capsule_penetration,
+    clip_polygon_aabb, clip_polygon_halfspace, closest_points_segments, compute_mesh_mass_properties,
+    interpolate_uv_barycentric, ray_triangle_intersect,
+};
 pub use spectral::{ExponentialSmoother, SignalStats, SpectralBin, compute_dft_spectrum, summarize_signal_spectrum};
 pub use spline::{CameraKeyframe, CameraSample, CameraTimeline, EasingCurve};
 pub use vec::{Vec2, Vec3, Vec4};
