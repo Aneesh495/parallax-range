@@ -11,9 +11,11 @@ pub mod optical_materials;
 pub mod optics;
 pub mod rangefinder;
 pub mod refraction_optics;
+pub mod replay_synth;
 pub mod sim;
 pub mod spectacle;
 pub mod sway;
+pub mod wind_field_3d;
 pub mod wind_shear;
 
 pub use acoustics::{DelayedBufferStatus, compute_optimal_gate_delay_offset, inspect_delayed_resonators};
@@ -34,9 +36,14 @@ pub use refraction_optics::{
     SnellInterfaceResult, VolumetricBendingReport, estimate_field_dispersion_mrad,
     evaluate_snell_interface, trace_volumetric_refraction,
 };
+pub use replay_synth::{InverseAimSolution, solve_refined_shot_for_target};
 pub use sim::{
     PendingDelayedEmission, PlayerState, SimEvent, SimulationError, SimulationWorld,
 };
 pub use spectacle::{SpectacleBurstKind, SpectacleCue, extract_spectacle_cues};
 pub use sway::{ScopeSwayState, compute_aim_ray};
+pub use wind_field_3d::{
+    AirflowGridSlice, CanyonWindSample, evaluate_obstacle_wake_factor, generate_airflow_slice,
+    sample_canyon_wind_3d, sample_curl_vortex,
+};
 pub use wind_shear::{WindShearSample, sample_boundary_layer_wind, sample_wind_column};
