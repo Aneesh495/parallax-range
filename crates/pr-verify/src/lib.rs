@@ -7,6 +7,8 @@ pub mod evidence_report;
 pub mod fuzz_invariants;
 pub mod gates;
 pub mod oracle;
+pub mod physics_benchmarks;
+pub mod replay_matrix;
 pub mod stat_tests;
 
 pub use audit_matrix::{
@@ -23,6 +25,11 @@ pub use gates::{
     AcceptanceSummary, VerificationSummary, run_acceptance_campaign, verify_acceptance_bundle,
 };
 pub use oracle::{OracleComparisonReport, OraclePropertyReport, run_oracle_property_suite};
+pub use physics_benchmarks::{
+    BvhThroughputBenchmark, IntegratorConvergenceRow, PhysicsBenchmarkReport,
+    benchmark_bvh_vs_linear, benchmark_integrator_convergence, run_physics_benchmark_suite,
+};
+pub use replay_matrix::{ReplayInvarianceRow, ReplayMatrixAuditReport, run_replay_invariance_matrix};
 pub use stat_tests::{
     BootstrapDifferenceCi, DescriptiveStats, MannWhitneyResult, WelchTTestResult,
     bootstrap_mean_difference_ci, mann_whitney_u_test, summarize_sample, welch_t_test,
