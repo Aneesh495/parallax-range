@@ -13,6 +13,7 @@ import { createOctahedronMesh, createSphereMesh, type MeshBuffers } from "./mesh
 import { ParticlePool } from "./particles.js";
 import { drawAtmosphericScopeHorizon } from "./skybox.js";
 import type { LevelManifest, Vec3, WorldSnapshot, ZoomStep } from "./types.js";
+import { SecondaryWebGlPasses } from "./webgl_passes.js";
 
 const VERT_SRC = `#version 300 es
 precision highp float;
@@ -77,6 +78,7 @@ export class CityViewport3D {
   public particles = new ParticlePool();
   public flythrough = new CameraFlythroughController();
   public showGizmos = false;
+  private glPasses: SecondaryWebGlPasses;
 
   private uVp: WebGLUniformLocation;
   private uModel: WebGLUniformLocation;
@@ -112,6 +114,7 @@ export class CityViewport3D {
     this.boxVao = this.createUnitBoxVao();
     this.sphereMesh = createSphereMesh(gl, 8, 12);
     this.octMesh = createOctahedronMesh(gl);
+    this.glPasses = new SecondaryWebGlPasses(gl);
   }
 
   private createProgram(vsSrc: string, fsSrc: string): WebGLProgram {
@@ -225,6 +228,8 @@ export class CityViewport3D {
       mat4Perspective(fovRad, w / Math.max(h, 1), 0.2, 420.0),
       mat4LookAt(eye, lookAt)
     );
+
+    this.glPasses.renderSkyDome(level, effPitch);
 
     gl.useProgram(this.prog);
     gl.bindVertexArray(this.boxVao);
@@ -367,6 +372,7 @@ export class CityViewport3D {
       }
     }
     gl.depthMask(true);
+    this.glPasses.renderPulseAndWindLines3D(vp, level, snap.pulse_overlays, this.showGizmos);
 
     this.drawHudOverlay(level, snap, vp, eye, effYaw, effPitch, w, h, showReplayOverlay);
   }

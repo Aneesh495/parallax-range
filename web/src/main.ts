@@ -1,8 +1,11 @@
+import { computeReticleHorizonContrast } from "./a11y_panel.js";
 import { PulseAudioEngine } from "./audio.js";
 import { drawObjectiveDagCanvas } from "./dag_canvas.js";
 import { formatEditorLevelSummary } from "./editor_ui.js";
 import { InputController } from "./input.js";
 import { fetchStageInspectorReport, formatInspectorBundleText } from "./inspector_panel.js";
+import { drawCityDeckRadar } from "./minimap_radar.js";
+import { runPracticeDiagnosticCard } from "./practice_lab.js";
 import { CityViewport3D } from "./renderer3d.js";
 import { formatReplaySummaryText } from "./replay_inspector.js";
 import { TelemetrySparklineHistory, drawPulseElevationMiniPlot } from "./telemetry_charts.js";
@@ -143,6 +146,14 @@ class ParallaxRangeApp {
     const replayPlot = document.getElementById("replay-plot-canvas") as HTMLCanvasElement | null;
     if (replayPlot) {
       drawPulseElevationMiniPlot(replayPlot, this.snapshot.pulse_overlays);
+    }
+    const radarCanvas = document.getElementById("radar-canvas") as HTMLCanvasElement | null;
+    if (radarCanvas) {
+      drawCityDeckRadar(radarCanvas, this.activeLevel, this.snapshot);
+    }
+    const a11yEl = document.getElementById("a11y-contrast-info");
+    if (a11yEl) {
+      a11yEl.textContent = computeReticleHorizonContrast(this.activeLevel, this.snapshot.settings).summaryText;
     }
   }
 
@@ -296,6 +307,10 @@ class ParallaxRangeApp {
       const id = this.activeLevel?.id ?? "ch01_01";
       const report = await fetchStageInspectorReport(id);
       this.editorOutputEl.textContent = formatInspectorBundleText(report);
+    });
+
+    document.getElementById("btn-practice-diag")?.addEventListener("click", async () => {
+      this.editorOutputEl.textContent = await runPracticeDiagnosticCard("t2", 65, 6);
     });
 
     document.getElementById("btn-toggle-gizmos")?.addEventListener("click", () => {

@@ -42,8 +42,9 @@
           <h3>Objective DAG</h3>
           <canvas id="dag-canvas" width="336" height="96"></canvas>
           <div id="dag-list" class="dag-list"></div>
-          <h3>Live Scope Telemetry</h3>
-          <canvas id="telemetry-canvas" width="336" height="72"></canvas>
+          <h3>Live Scope Telemetry & Deck Radar</h3>
+          <canvas id="telemetry-canvas" width="336" height="68"></canvas>
+          <canvas id="radar-canvas" width="336" height="92"></canvas>
           <h3>Chapter Select</h3>
           <div id="campaign-list" class="campaign-list"></div>
         </div>
@@ -68,6 +69,7 @@
           <label class="chk"><input id="set-hc-reticle" type="checkbox" /> High-Contrast Scope Reticle</label>
           <label class="chk"><input id="set-aim-assist" type="checkbox" /> Aim Assist Snap (Flagged)</label>
           <label class="chk"><input id="set-ext-win" type="checkbox" /> Extended Gate Window (+12T, Flagged)</label>
+          <div id="a11y-contrast-info" class="code-box">Contrast check ready.</div>
         </div>
 
         <div id="tab-editor" class="tab-panel">
@@ -75,6 +77,7 @@
           <button id="btn-editor-load" class="btn full">Load Active Stage into Editor</button>
           <button id="btn-editor-verify" class="btn primary full">Play-in-Place Verify</button>
           <button id="btn-editor-inspect" class="btn full">Inspect Route & Skyline</button>
+          <button id="btn-practice-diag" class="btn full">Run 8-Drill Practice Audit + Range Card</button>
           <button id="btn-toggle-gizmos" class="btn full">Toggle Sightline Gizmos</button>
           <button id="btn-editor-undo" class="btn full">Undo Mutation</button>
           <button id="btn-export-glb" class="btn full">Export Active Level (.glb)</button>
