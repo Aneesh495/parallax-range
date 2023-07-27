@@ -2,6 +2,7 @@
 //! periodic/scripted motion, objective DAGs, and geometry validation for Parallax Range.
 
 pub mod architecture;
+pub mod biome_weather;
 pub mod city_grid;
 pub mod dag;
 pub mod dag_analysis;
@@ -15,6 +16,11 @@ pub mod validate;
 pub mod weather_field;
 
 pub use architecture::{GantrySpanSpec, build_gantry_span};
+pub use biome_weather::{
+    AltitudeWeatherSlice, AtmosphericColumn, LevelAtmosphereReport, analyze_level_atmosphere,
+    audit_campaign_microclimates, beer_lambert_transmittance, sample_altitude_slice,
+    sample_shear_profile_wind, theme_atmospheric_column,
+};
 pub use city_grid::{
     CityZoneAudit, CityZoneGraph, ElevationTier, LocomotionEnvelope, WalkableEdge,
     WindExposureBand, ZoneCell,
