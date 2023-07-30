@@ -4,6 +4,7 @@
 pub mod agent;
 pub mod curriculum_audit;
 pub mod heatmap;
+pub mod heatmap_export;
 pub mod onboarding;
 pub mod report;
 
@@ -12,6 +13,10 @@ pub use curriculum_audit::{
     ChapterDifficultySummary, CurriculumCurveReport, analyze_curriculum_curve,
 };
 pub use heatmap::{BlindPlayErrorHistogram, summarize_error_histogram};
+pub use heatmap_export::{
+    BlindPlayChapterHeatmap, ChapterHeatmapRow, build_chapter_error_heatmap,
+    format_heatmap_markdown, render_blindplay_heatmap_svg,
+};
 pub use onboarding::{
     AdaptivePlayerHint, OnboardingCurveAudit, OnboardingLevelAssessment, assess_level_onboarding,
     audit_onboarding_progression, generate_level_hints,

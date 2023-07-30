@@ -5,6 +5,7 @@ pub mod bundle;
 pub mod compact;
 pub mod diff;
 pub mod forensics;
+pub mod metrics_export;
 pub mod overlay;
 pub mod rewind;
 pub mod variant;
@@ -17,6 +18,10 @@ pub use compact::{CompactInputRun, CompactInputStream, compress_inputs, decompre
 pub use diff::{ReplayDiffReport, ReplayDivergencePoint, diff_replays};
 pub use forensics::{
     PulseForensicRecord, ReplayForensicReport, audit_replay_forensics, render_trajectory_svg,
+};
+pub use metrics_export::{
+    PulseKinematicsSample, ReplayKinematicsSummary, export_replay_kinematics_csv,
+    extract_replay_kinematics,
 };
 pub use overlay::{PulseOverlayFrame, extract_pulse_overlays};
 pub use rewind::{ReplayPlayer, ReplaySnapshot};

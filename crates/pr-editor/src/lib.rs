@@ -3,6 +3,7 @@
 
 pub mod audit;
 pub mod diagnostics;
+pub mod prefab_catalog;
 pub mod route_validator;
 pub mod serializer;
 pub mod session;
@@ -13,6 +14,9 @@ pub use audit::{
     audit_layout_uniqueness,
 };
 pub use diagnostics::{LevelDesignDiagnostics, TargetSightlineReport, analyze_level_design};
+pub use prefab_catalog::{
+    EditorPrefabKind, PrefabAssembly, apply_prefab_to_session, build_editor_prefab,
+};
 pub use route_validator::{
     RouteReachabilityReport, VantageSightCheck, audit_all_stage_routes, validate_level_routes,
 };

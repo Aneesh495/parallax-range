@@ -65,9 +65,67 @@ pub struct ReplayVerificationReport {
 }
 
 pub fn hash_level(level: &LevelManifest) -> String {
-    let bytes = serde_json::to_vec(level).unwrap_or_default();
     let mut h = CanonicalHasher::new();
-    h.update_bytes(&bytes);
+    h.update_u32(level.schema_version);
+    h.update_str(&level.id);
+    h.update_str(&level.title);
+    h.update_bool(level.is_campaign);
+    h.update_vec3(level.spawn.position);
+    h.update_f64_quantized(level.spawn.yaw_rad);
+    h.update_f64_quantized(level.spawn.pitch_rad);
+    h.update_vec3(level.exit.center);
+    h.update_vec3(level.exit.half_extents);
+    h.update_vec3(level.weather.base_wind);
+    h.update_u32(level.platforms.len() as u32);
+    for p in &level.platforms {
+        h.update_str(&p.id);
+        h.update_vec3(p.bounds.min);
+        h.update_vec3(p.bounds.max);
+        h.update_bool(p.restricted_contact);
+    }
+    h.update_u32(level.obstacles.len() as u32);
+    for o in &level.obstacles {
+        h.update_str(&o.id);
+        h.update_vec3(o.bounds.min);
+        h.update_vec3(o.bounds.max);
+        h.update_bool(o.decorative_skyline);
+    }
+    h.update_u32(level.screens.len() as u32);
+    for s in &level.screens {
+        h.update_str(&s.id);
+        h.update_vec3(s.obb.center);
+        h.update_vec3(s.obb.half_extents);
+        h.update_bool(s.initially_active);
+    }
+    h.update_u32(level.refracting_fields.len() as u32);
+    for rf in &level.refracting_fields {
+        h.update_str(&rf.id);
+        h.update_vec3(rf.bounds.min);
+        h.update_vec3(rf.bounds.max);
+        h.update_f64_quantized(rf.refractive_index_i);
+        h.update_vec3(rf.deflection_accel);
+    }
+    h.update_u32(level.targets.len() as u32);
+    for t in &level.targets {
+        h.update_str(&t.id);
+        h.update_vec3(t.base_position);
+        h.update_f64_quantized(t.base_orientation.x);
+        h.update_f64_quantized(t.base_orientation.y);
+        h.update_f64_quantized(t.base_orientation.z);
+        h.update_f64_quantized(t.base_orientation.w);
+        h.update_u32(t.min_bounces_required);
+        h.update_bool(t.optional);
+    }
+    h.update_u32(level.objective_dag.nodes.len() as u32);
+    for n in &level.objective_dag.nodes {
+        h.update_str(&n.id);
+        h.update_bool(n.unlocks_exit);
+        h.update_bool(n.noncontact_required);
+        h.update_u32(n.required_target_ids.len() as u32);
+        for req in &n.required_target_ids {
+            h.update_str(req);
+        }
+    }
     h.finish_hex()
 }
 

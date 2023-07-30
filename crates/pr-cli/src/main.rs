@@ -2,6 +2,7 @@ use anyhow::{Context, Result, bail};
 use clap::{Parser, Subcommand};
 
 mod formatters;
+mod tui_summary;
 use pr_blindplay::{run_accessibility_validation, run_blind_play_suite};
 use pr_campaign::{CampaignCatalog, PracticeKind, generate_practice_lane, synthesize_reference_inputs};
 use pr_editor::{EditorSession, audit_campaign_coverage, audit_layout_uniqueness};
@@ -152,6 +153,9 @@ async fn main() -> Result<()> {
                 validate_glb_bytes(&glb)?;
             }
             println!("All 36 Khronos .glb exports validated cleanly.");
+            if let Ok(summary) = tui_summary::build_full_campaign_diagnostic_summary(&catalog) {
+                println!("\n{summary}");
+            }
             Ok(())
         }
         Commands::Demo { out } => {
