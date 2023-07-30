@@ -4,6 +4,7 @@
 pub mod builder;
 pub mod catalog;
 pub mod challenge;
+pub mod challenge_pack;
 pub mod district_props;
 pub mod export_journal;
 pub mod journal;
@@ -13,6 +14,7 @@ pub mod levels_ch03;
 pub mod levels_ch04;
 pub mod levels_ch05;
 pub mod levels_ch06;
+pub mod par_optimizer;
 pub mod persistence;
 pub mod practice;
 pub mod practice_pack;
@@ -26,12 +28,20 @@ pub use builder::{
 };
 pub use catalog::{CAMPAIGN_LEVEL_COUNT, CampaignCatalog};
 pub use challenge::{ChallengeModifier, MedalRank, apply_challenge_modifier, evaluate_medal_rank};
+pub use challenge_pack::{
+    ChallengeExecutionSummary, DailyChallengeContract, build_weekly_gauntlet,
+    execute_challenge_contract, generate_seeded_challenge,
+};
 pub use district_props::{
     DistrictArchProfile, DistrictSkylineAudit, district_arch_profile,
     filter_props_outside_play_corridor, generate_district_skyline,
 };
 pub use export_journal::export_journal_csv;
 pub use journal::{CampaignPlayJournal, PlayJournalEntry, RouteWaypointSummary};
+pub use par_optimizer::{
+    CampaignParAuditReport, StageParAudit, audit_campaign_par_calibration,
+    audit_stage_par_calibration,
+};
 pub use persistence::{
     CampaignSaveState, CampaignSaveStateV1, LevelProgressRecord, PersistenceError,
     SAVE_SCHEMA_VERSION, load_or_recover_save, migrate_save_v1_to_v2, save_state_atomic,
