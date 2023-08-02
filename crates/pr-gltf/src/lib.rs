@@ -4,7 +4,9 @@
 pub mod animation;
 pub mod city_meshes;
 pub mod exporter;
+pub mod hierarchy_builder;
 pub mod lod;
+pub mod materials;
 pub mod mesh;
 pub mod props;
 pub mod reader;
@@ -17,7 +19,14 @@ pub use city_meshes::{
     build_suspension_pylon_mesh,
 };
 pub use exporter::{GltfExportStats, export_level_glb, export_level_gltf_json};
+pub use hierarchy_builder::{
+    HierarchicalLevelScene, HierarchicalSceneNode, SceneCollectionGroup,
+};
 pub use lod::{LevelTriangleBudget, MeshLodTier, build_sphere_lod, estimate_level_triangle_budget};
+pub use materials::{
+    CityMaterialPalette, GltfPbrMaterialSpec, build_city_material_palette,
+    material_index_for_obstacle, material_index_for_target,
+};
 pub use mesh::{MeshPrimitiveData, build_box_mesh, build_dish_mesh, build_sphere_mesh};
 pub use props::{build_octahedron_prism, build_target_class_mesh, merge_primitives};
 pub use reader::{ParsedGlbSummary, inspect_glb_bytes};

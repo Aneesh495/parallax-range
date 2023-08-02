@@ -12,9 +12,11 @@ pub mod optics;
 pub mod rangefinder;
 pub mod refraction_optics;
 pub mod replay_synth;
+pub mod sensor_model;
 pub mod sim;
 pub mod spectacle;
 pub mod sway;
+pub mod sway_harmonics;
 pub mod wind_field_3d;
 pub mod wind_shear;
 
@@ -37,11 +39,13 @@ pub use refraction_optics::{
     evaluate_snell_interface, trace_volumetric_refraction,
 };
 pub use replay_synth::{InverseAimSolution, solve_refined_shot_for_target};
+pub use sensor_model::{ScopeTargetLock, scan_scope_aperture_targets};
 pub use sim::{
     PendingDelayedEmission, PlayerState, SimEvent, SimulationError, SimulationWorld,
 };
 pub use spectacle::{SpectacleBurstKind, SpectacleCue, extract_spectacle_cues};
 pub use sway::{ScopeSwayState, compute_aim_ray};
+pub use sway_harmonics::{SwayStabilityProfile, analyze_sway_stability};
 pub use wind_field_3d::{
     AirflowGridSlice, CanyonWindSample, evaluate_obstacle_wake_factor, generate_airflow_slice,
     sample_canyon_wind_3d, sample_curl_vortex,
