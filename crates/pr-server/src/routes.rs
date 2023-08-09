@@ -76,6 +76,7 @@ pub fn build_router(state: AppState) -> Router {
         .route("/api/session/settings", post(api_session_settings))
         .route("/api/session/snapshot", get(api_session_snapshot))
         .route("/api/session/metrics", get(crate::metrics::api_session_metrics))
+        .route("/metrics", get(crate::metrics_exporter::api_prometheus_metrics))
         .route("/api/replay/load", post(api_replay_load))
         .route("/api/replay/seek", post(api_replay_seek))
         .route("/api/editor/load", post(api_editor_load))

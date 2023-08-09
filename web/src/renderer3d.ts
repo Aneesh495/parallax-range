@@ -12,6 +12,7 @@ import {
 import { createOctahedronMesh, createSphereMesh, type MeshBuffers } from "./meshes.js";
 import { ParticlePool } from "./particles.js";
 import { drawAtmosphericScopeHorizon } from "./skybox.js";
+import { expandDistrictSkylineGeometry } from "./skyline_builder.js";
 import type { LevelManifest, Vec3, WorldSnapshot, ZoomStep } from "./types.js";
 import { SecondaryWebGlPasses } from "./webgl_passes.js";
 
@@ -258,14 +259,9 @@ export class CityViewport3D {
       gl.drawElements(gl.TRIANGLES, this.boxCount, gl.UNSIGNED_SHORT, 0);
     };
 
-    // Skyline props.
-    for (const p of level.skyline_props) {
-      drawBox(
-        p.position,
-        p.rotation,
-        { x: p.scale.x * 0.5, y: p.scale.y * 0.5, z: p.scale.z * 0.5 },
-        [p.color_rgb[0], p.color_rgb[1], p.color_rgb[2], 1.0]
-      );
+    // Stepped elevated city skyline props & spire crowns.
+    for (const blk of expandDistrictSkylineGeometry(level)) {
+      drawBox(blk.center, idQ, blk.halfExtents, blk.color);
     }
 
     // Platforms.

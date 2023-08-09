@@ -9,6 +9,7 @@ import { runPracticeDiagnosticCard } from "./practice_lab.js";
 import { CityViewport3D } from "./renderer3d.js";
 import { formatReplaySummaryText } from "./replay_inspector.js";
 import { TelemetrySparklineHistory, drawPulseElevationMiniPlot } from "./telemetry_charts.js";
+import { drawCausalTimelineStrip } from "./timeline_editor.js";
 import type {
   CampaignSummaryItem,
   LevelManifest,
@@ -146,6 +147,10 @@ class ParallaxRangeApp {
     const replayPlot = document.getElementById("replay-plot-canvas") as HTMLCanvasElement | null;
     if (replayPlot) {
       drawPulseElevationMiniPlot(replayPlot, this.snapshot.pulse_overlays);
+    }
+    const causalCanvas = document.getElementById("replay-causal-canvas") as HTMLCanvasElement | null;
+    if (causalCanvas) {
+      drawCausalTimelineStrip(causalCanvas, this.snapshot, Number(this.replayScrubber.max) || 300);
     }
     const radarCanvas = document.getElementById("radar-canvas") as HTMLCanvasElement | null;
     if (radarCanvas) {
