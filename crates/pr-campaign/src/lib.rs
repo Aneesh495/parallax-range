@@ -5,6 +5,7 @@ pub mod builder;
 pub mod catalog;
 pub mod challenge;
 pub mod challenge_pack;
+pub mod chapter_guides;
 pub mod district_props;
 pub mod export_journal;
 pub mod journal;
@@ -31,6 +32,10 @@ pub use challenge::{ChallengeModifier, MedalRank, apply_challenge_modifier, eval
 pub use challenge_pack::{
     ChallengeExecutionSummary, DailyChallengeContract, build_weekly_gauntlet,
     execute_challenge_contract, generate_seeded_challenge,
+};
+pub use chapter_guides::{
+    StageOpticalFieldCard, TargetCalibrationEntry, build_all_campaign_field_cards,
+    format_field_cards_markdown, generate_stage_field_card,
 };
 pub use district_props::{
     DistrictArchProfile, DistrictSkylineAudit, district_arch_profile,

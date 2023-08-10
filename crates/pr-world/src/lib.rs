@@ -10,6 +10,7 @@ pub mod level;
 pub mod migration;
 pub mod motion;
 pub mod presets;
+pub mod spatial_query;
 pub mod target;
 pub mod telemetry_schema;
 pub mod validate;
@@ -35,6 +36,7 @@ pub use level::{
 pub use migration::{LevelManifestV1, migrate_v1_to_v2};
 pub use motion::{PeriodicTrack, PeriodicWaveform, ScriptedRoute, ScriptedWaypoint};
 pub use presets::{ScopeHardwarePreset, ScopeHardwareProfile};
+pub use spatial_query::{LevelSpatialIndex, RaycastCorridorHit, SpatialSightlineAudit};
 pub use target::{
     DelayedEmitterSpec, PinnedTargetGeometry, TargetClass, TargetEntity, TargetShape,
 };

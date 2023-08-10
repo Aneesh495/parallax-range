@@ -4,6 +4,7 @@
 pub mod bench;
 pub mod bitmap_font;
 pub mod bloom_dof;
+pub mod city_panorama;
 pub mod debug_views;
 pub mod framebuffer;
 pub mod hud_telemetry;
@@ -24,6 +25,9 @@ pub use bitmap_font::draw_bitmap_text;
 pub use bloom_dof::{
     BloomDofConfig, PostPassReport, apply_bloom_and_dof_pass, compute_coc_factor,
     extract_bright_highlights, separable_gaussian_blur,
+};
+pub use city_panorama::{
+    PanoramaEnvironmentMap, PanoramaRenderStats, render_district_contact_sheet,
 };
 pub use debug_views::{
     RenderDebugView, render_coc_focus_map, render_complexity_tile_heatmap, render_depth_heatmap,
