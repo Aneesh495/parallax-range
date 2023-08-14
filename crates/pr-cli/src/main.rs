@@ -1,6 +1,7 @@
 use anyhow::{Context, Result, bail};
 use clap::{Parser, Subcommand};
 
+mod dossier_cmd;
 mod formatters;
 mod tui_summary;
 use pr_blindplay::{run_accessibility_validation, run_blind_play_suite};
@@ -122,6 +123,11 @@ enum Commands {
     /// Run full release preparation (acceptance + verify + stage distributable journal & captures).
     Release {
         #[arg(long, default_value = "dist_pkg")]
+        out: PathBuf,
+    },
+    /// Export optical field cards, A/B assist validation study, envelopes, and gauntlet contracts.
+    Dossiers {
+        #[arg(long, default_value = "runs/dossiers")]
         out: PathBuf,
     },
 }
@@ -363,6 +369,11 @@ async fn main() -> Result<()> {
                 bail!("release gate failed");
             }
             println!("Release bundle verified at {}", out.display());
+            Ok(())
+        }
+        Commands::Dossiers { out } => {
+            dossier_cmd::export_campaign_dossiers(&catalog, &out)?;
+            println!("Exported tactical field cards and assist study dossiers to {}", out.display());
             Ok(())
         }
     }

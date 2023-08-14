@@ -4,6 +4,7 @@
 pub mod inspector_api;
 pub mod metrics;
 pub mod metrics_exporter;
+pub mod replay_library;
 pub mod routes;
 pub mod state;
 

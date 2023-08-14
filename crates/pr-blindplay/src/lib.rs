@@ -2,6 +2,7 @@
 //! onboarding friction analysis, and explicit accessibility assist validation (G04).
 
 pub mod agent;
+pub mod assist_ab_study;
 pub mod curriculum_audit;
 pub mod heatmap;
 pub mod heatmap_export;
@@ -9,6 +10,10 @@ pub mod onboarding;
 pub mod report;
 
 pub use agent::{BlindPlayConfig, BlindPlayErrorKind, run_blind_play_trial};
+pub use assist_ab_study::{
+    AssistAbStudyReport, AssistCohort, CohortAggregateSummary, CohortLevelOutcome,
+    format_assist_ab_markdown, run_assist_ab_study,
+};
 pub use curriculum_audit::{
     ChapterDifficultySummary, CurriculumCurveReport, analyze_curriculum_curve,
 };

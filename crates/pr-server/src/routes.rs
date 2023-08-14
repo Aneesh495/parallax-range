@@ -94,6 +94,11 @@ pub fn build_router(state: AppState) -> Router {
         .route("/api/inspector/ballistics/{range_u}/{wind_x}", get(crate::inspector_api::api_inspector_ballistics))
         .route("/api/inspector/stage/{level_id}", get(crate::inspector_api::api_inspector_stage))
         .route("/api/inspector/practice/{tier}/{seed}", get(crate::inspector_api::api_inspector_practice_suite))
+        .route("/api/inspector/replays", get(crate::replay_library::api_inspector_replay_catalog))
+        .route("/api/inspector/field-card/{level_id}", get(crate::replay_library::api_inspector_field_card))
+        .route("/api/inspector/par-audit", get(crate::replay_library::api_inspector_par_audit))
+        .route("/api/inspector/finale-diff", get(crate::replay_library::api_inspector_finale_diff))
+        .route("/api/inspector/gauntlet/{week_label}", get(crate::replay_library::api_inspector_weekly_gauntlet))
         .route("/ws", get(ws_handler))
         .with_state(state)
 }
