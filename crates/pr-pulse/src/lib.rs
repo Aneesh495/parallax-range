@@ -9,6 +9,7 @@ pub mod diagnostics;
 pub mod inverse_solver;
 pub mod optical_materials;
 pub mod optics;
+pub mod pulse_kinematics;
 pub mod rangefinder;
 pub mod refraction_optics;
 pub mod replay_synth;
@@ -33,6 +34,7 @@ pub use optics::{
     ActivePulse, OcclusionEvent, PulseBounceEvent, PulseStopReason, PulseTrace,
     PulseTrajectoryPoint, evaluate_wind_at, target_scripted_pose,
 };
+pub use pulse_kinematics::{PulseChainBreakdown, PulseSegmentLeg, analyze_pulse_chain};
 pub use rangefinder::{RangefinderReading, sample_scope_rangefinder};
 pub use refraction_optics::{
     SnellInterfaceResult, VolumetricBendingReport, estimate_field_dispersion_mrad,

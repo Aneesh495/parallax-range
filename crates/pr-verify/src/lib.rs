@@ -3,6 +3,7 @@
 
 pub mod audit_matrix;
 pub mod compat;
+pub mod coverage_ledger;
 pub mod evidence_report;
 pub mod fuzz_invariants;
 pub mod gates;
@@ -19,6 +20,10 @@ pub use audit_matrix::{
 pub use compat::{
     CompatSuiteReport, NegativeControlOutcome, NegativeControlSuiteReport,
     run_compatibility_suite, run_negative_controls,
+};
+pub use coverage_ledger::{
+    GateTraceEntry, VerificationTraceLedger, build_verification_trace_ledger,
+    format_trace_ledger_markdown,
 };
 pub use evidence_report::format_acceptance_markdown;
 pub use fuzz_invariants::{FuzzInvariantReport, run_deterministic_fuzz_invariants};

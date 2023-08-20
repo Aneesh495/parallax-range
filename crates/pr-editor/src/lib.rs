@@ -7,6 +7,7 @@ pub mod prefab_catalog;
 pub mod route_validator;
 pub mod serializer;
 pub mod session;
+pub mod symmetry_tools;
 pub mod templates;
 
 pub use audit::{
@@ -25,6 +26,10 @@ pub use serializer::{
     diff_level_revisions, hash_authored_stage, lint_level_manifest,
 };
 pub use session::{EditorCommand, EditorError, EditorSession, PlayInPlaceReport};
+pub use symmetry_tools::{
+    TransformOperationReport, mirror_level_across_x, snap_level_geometry_to_grid,
+    translate_level_sector,
+};
 pub use templates::{
     cmd_insert_parapet_wall, cmd_insert_protective_screen, cmd_insert_refracting_zone,
     cmd_insert_skybridge_deck, cmd_insert_survey_reflector,
