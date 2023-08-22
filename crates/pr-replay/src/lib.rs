@@ -8,6 +8,7 @@ pub mod forensics;
 pub mod metrics_export;
 pub mod overlay;
 pub mod rewind;
+pub mod timeline_merge;
 pub mod variant;
 
 pub use bundle::{
@@ -25,6 +26,10 @@ pub use metrics_export::{
 };
 pub use overlay::{PulseOverlayFrame, extract_pulse_overlays};
 pub use rewind::{ReplayPlayer, ReplaySnapshot};
+pub use timeline_merge::{
+    GhostFrameComparison, GhostTraceOverlayReport, build_ghost_comparison_overlay,
+    compute_theoretical_sprint_floor_ticks,
+};
 pub use variant::{MistimedComparison, build_one_tick_mistimed_variant, compare_exact_and_mistimed};
 
 #[cfg(test)]

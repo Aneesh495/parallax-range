@@ -11,6 +11,7 @@ pub mod integrator;
 pub mod mat;
 pub mod optics_math;
 pub mod polynomial;
+pub mod quaternion_spline;
 pub mod rng;
 pub mod robust_geom;
 pub mod spectral;
@@ -38,6 +39,10 @@ pub use optics_math::{
 pub use polynomial::{
     BallisticArcSolution, find_root_bracketed, solve_ballistic_launch, solve_cubic_real,
     solve_quadratic_real,
+};
+pub use quaternion_spline::{
+    QuatKeyframe, QuatSquadSpline, compute_squad_tangent, quat_align_hemisphere, quat_exp,
+    quat_log, quat_squad,
 };
 pub use rng::{SplitMix64, Xorshift64, value_noise_2d, value_noise_3d};
 pub use robust_geom::{
