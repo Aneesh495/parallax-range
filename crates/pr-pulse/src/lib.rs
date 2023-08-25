@@ -3,6 +3,7 @@
 
 pub mod acoustics;
 pub mod ballistic_table;
+pub mod calibration_profile;
 pub mod config;
 pub mod controller_map;
 pub mod diagnostics;
@@ -23,6 +24,10 @@ pub mod wind_shear;
 
 pub use acoustics::{DelayedBufferStatus, compute_optimal_gate_delay_offset, inspect_delayed_resonators};
 pub use ballistic_table::{BallisticLookupTable, BallisticTableRow, InterpolatedHoldSolution};
+pub use calibration_profile::{
+    ScopeCalibrationSolution, TURRET_CLICK_STEP_MRAD, compute_scope_turret_calibration,
+    step_turret_zero_clicks, windage_reticle_ticks_mrad,
+};
 pub use config::{
     CONFIG_VERSION, PlayerInputFrame, PulsePhysicsConfig, ScopeSettings, ZoomStep,
 };

@@ -8,6 +8,7 @@ import { drawCityDeckRadar } from "./minimap_radar.js";
 import { runPracticeDiagnosticCard } from "./practice_lab.js";
 import { CityViewport3D } from "./renderer3d.js";
 import { formatReplaySummaryText } from "./replay_inspector.js";
+import { applyScopeHardwarePreset } from "./scope_presets.js";
 import { TelemetrySparklineHistory, drawPulseElevationMiniPlot } from "./telemetry_charts.js";
 import { drawCausalTimelineStrip } from "./timeline_editor.js";
 import type {
@@ -321,6 +322,17 @@ class ParallaxRangeApp {
     document.getElementById("btn-toggle-gizmos")?.addEventListener("click", () => {
       this.viewport.showGizmos = !this.viewport.showGizmos;
       this.editorOutputEl.textContent = `Sightline gizmos: ${this.viewport.showGizmos ? "ON" : "OFF"}`;
+    });
+
+    document.getElementById("btn-preset-accessible")?.addEventListener("click", async () => {
+      if (!this.snapshot) return;
+      const updated = applyScopeHardwarePreset(this.snapshot.settings, "accessible_clear");
+      this.snapshot = await apiJson<WorldSnapshot>("/api/session/settings", {
+        method: "POST",
+        body: JSON.stringify(updated),
+      });
+      this.syncSettingsControls(this.snapshot.settings);
+      this.renderDag();
     });
 
     document.getElementById("btn-export-journal-csv")?.addEventListener("click", () => {

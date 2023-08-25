@@ -4,6 +4,7 @@
 pub mod animation;
 pub mod city_meshes;
 pub mod exporter;
+pub mod exporter_report;
 pub mod hierarchy_builder;
 pub mod lod;
 pub mod materials;
@@ -19,6 +20,10 @@ pub use city_meshes::{
     build_suspension_pylon_mesh,
 };
 pub use exporter::{GltfExportStats, export_level_glb, export_level_gltf_json};
+pub use exporter_report::{
+    CampaignGltfSuiteReport, LevelGltfBundleReport, audit_campaign_gltf_bundles,
+    audit_level_gltf_bundle, format_gltf_suite_markdown,
+};
 pub use hierarchy_builder::{
     HierarchicalLevelScene, HierarchicalSceneNode, SceneCollectionGroup,
 };
