@@ -4,6 +4,7 @@ use pr_campaign::{
     CampaignCatalog, build_all_campaign_field_cards, build_weekly_gauntlet,
     execute_challenge_contract, format_field_cards_markdown,
 };
+use pr_verify::build_campaign_audit_matrix;
 use pr_world::{audit_campaign_microclimates, audit_level_envelope};
 use std::fs;
 use std::path::Path;
@@ -12,6 +13,12 @@ use std::path::Path;
 /// chapter envelopes, and weekly gauntlet contracts into `out_dir`.
 pub fn export_campaign_dossiers(catalog: &CampaignCatalog, out_dir: &Path) -> Result<()> {
     fs::create_dir_all(out_dir)?;
+
+    let matrix = build_campaign_audit_matrix(catalog);
+    fs::write(
+        out_dir.join("campaign_audit_matrix.csv"),
+        crate::formatters::format_audit_matrix_csv(&matrix),
+    )?;
 
     let cards = build_all_campaign_field_cards(catalog);
     let cards_md = format_field_cards_markdown(&cards);
